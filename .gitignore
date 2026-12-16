@@ -1,0 +1,15 @@
+.env*
+.venv*/
+*.egg-info/
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.db*
+*.sqlite*
+.pytest_cache/
+.ruff_cache/
+.coverage*
+.hypothesis/
+.DS_Store
+price-report.html

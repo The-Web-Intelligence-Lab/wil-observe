@@ -1,0 +1,22 @@
+name: Publish alpha to PyPI
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.ref == 'refs/tags/v0.1.0a1'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Download the verified distributions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir dist
+          gh release download "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" -p '*.whl' -p '*.tar.gz' -p SHA256SUMS
+          sha256sum --check SHA256SUMS
+          mv wil_observe-0.1.0a1-py3-none-any.whl wil_observe-0.1.0a1.tar.gz dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

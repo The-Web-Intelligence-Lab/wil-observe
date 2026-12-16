@@ -1,0 +1,5 @@
+include README.md README.fr.md CHANGELOG.md CONTRIBUTING.md SECURITY.md
+recursive-include docs *.md *.png
+recursive-include experiments *.py
+recursive-include observatory *.py *.md
+recursive-include tests *.py
